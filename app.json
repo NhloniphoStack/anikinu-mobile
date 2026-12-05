@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "anikinu-mobile",
+    "name": "anikinu",
     "slug": "anikinu-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,14 +8,14 @@
     "scheme": "anikinumobile",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/anikinu-logo.png"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/anikinu-logo.png",
+        "backgroundImage": "./assets/images/anikinu-logo.png",
+        "monochromeImage": "./assets/images/anikinu-logo.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.coffestack.anikinumobile"
@@ -23,7 +23,7 @@
     "web": {
       "output": "server",
       "bundler": "metro",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/anikinu-logo.png"
     },
     "plugins": [
       "expo-router",
@@ -36,7 +36,12 @@
         }
       ],
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+       ["expo-build-properties", {
+        "android": {
+          "usesCleartextTraffic": true
+        }
+       }]
     ],
     "experiments": {
       "typedRoutes": true,

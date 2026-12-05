@@ -1,56 +1,116 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# AniKinu Mobile
 
-## Get started
+AniKinu is an anime discovery and tracking application built with React Native and Expo.
 
-1. Install dependencies
+The mobile application allows users to explore anime, view anime details, and manage their personal anime list through a dedicated backend API.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Browse anime from the AniKinu catalogue.
+- Explore anime details.
+- User authentication with Better Auth.
+- Add and remove anime from your personal list.
+- Fetch anime data from the AniKinu API.
+- Native Android application support.
 
-   ```bash
-   npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+### Mobile
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- NativeWind
+- TanStack Query
+- Better Auth
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Backend
+- Node.js
+- Express
+- Better Auth
+- PostgreSQL (Neon)
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Architecture
 
-## Get a fresh project
+AniKinu Mobile communicates with a separately deployed Express backend.
 
-When you're ready, run:
+The mobile backend shares the existing Neon PostgreSQL database with the AniKinu ecosystem.
 
-```bash
-npm run reset-project
+```text
+AniKinu Mobile (Expo)
+        |
+        v
+AniKinu Mobile API
+   (Express + Better Auth)
+        |
+        v
+   Neon PostgreSQL
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Getting Started
 
-### Other setup steps
+### Prerequisites
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Node.js
+- Git
+- Expo development environment
+- Android emulator or Android device
 
-## Learn more
+### Installation
 
-To learn more about developing your project with Expo, look at the following resources:
+Clone the repository:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+git clone YOUR_REPOSITORY_URL
+```
 
-## Join the community
+Navigate into the project:
 
-Join our community of developers creating universal apps.
+```bash
+cd anikinu-mobile
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npx expo start
+```
+
+Follow the Expo CLI instructions to run the application.
+
+## Android Builds
+
+AniKinu Mobile uses EAS Build for Android application builds.
+
+Create a preview APK:
+
+```bash
+eas build --platform android --profile preview
+```
+
+For a production build:
+
+```bash
+eas build --platform android --profile production
+```
+
+## Backend
+
+The application communicates with the separately deployed AniKinu Mobile API.
+
+The backend handles authentication and provides the API endpoints consumed by the mobile application.
+
+## Project Status
+
+Currently under development.
+
+## License
+
+All rights reserved.

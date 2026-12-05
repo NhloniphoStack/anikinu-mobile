@@ -4,7 +4,7 @@ import * as SecureStore from "expo-secure-store";
 
 
 export const authClient = createAuthClient({
-    baseURL: "http://192.168.1.67:8000",
+    baseURL: "https://anikinu-mobile-api.onrender.com",
     plugins: [
         expoClient({
             scheme: "anikinumobile",

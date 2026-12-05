@@ -1,5 +1,10 @@
 import { authClient } from "../lib/auth-client";
-const url = 'http://192.168.1.67:8000'
+
+
+
+const url = 'https://anikinu-mobile-api.onrender.com'
+
+
 import type { Anime } from "../types";
 
 export async function getListItem(id: string): Promise<Anime[] | undefined>{

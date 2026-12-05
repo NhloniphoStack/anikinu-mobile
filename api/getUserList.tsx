@@ -1,6 +1,8 @@
 import { authClient } from "../lib/auth-client"
 import type { MyListAnime } from "../components/mylist-card"
-const localhost = 'http://192.168.1.67:8000'
+
+
+const localhost = 'https://anikinu-mobile-api.onrender.com'
 
 const url = localhost
 
