@@ -116,19 +116,19 @@ The backend handles authentication and provides the API endpoints consumed by th
 
 ### Home
 
-![Anikinu Home](./screenshots/IMG_2802.png)
+![Anikinu Home](./screenshots/qemu-system-x86_64_muJfQJ9HOv.png)
 
 ### Anime Details
 
-![Anime Profile](./screenshots/IMG_2803.png)
+![Anime Details](./screenshots/qemu-system-x86_64_6weDQTsoKQ.png)
 
 ## User Profile
 
-![Anime Profile](./screenshots/IMG_2804.png)
+![Anime Profile](./screenshots/qemu-system-x86_64_D1nQjLAKNY.png)
 
 ## My List
 
-![Anime Profile](./screenshots/IMG_2805.png)
+![Anime List](./screenshots/qemu-system-x86_64_JKpjpN8Awt.png)
 
 ## Project Status
 
