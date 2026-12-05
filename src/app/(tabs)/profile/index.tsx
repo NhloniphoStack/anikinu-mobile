@@ -8,7 +8,7 @@ import { ArrowUpRight, CheckCircle } from 'lucide-react-native'
 import { useState, useTransition } from 'react'
 import * as Haptics from 'expo-haptics';
 import ToastNotification from '../../../../components/toast-notification'
-
+import * as WebBrowser from 'expo-web-browser';
 export default function ProfileScreen(){
 
      const {data: session} =  authClient.useSession()
@@ -62,6 +62,13 @@ export default function ProfileScreen(){
         </SafeAreaView>
       )
      }
+
+     
+  async function openBrowser(){
+
+    await WebBrowser.openBrowserAsync('http://anikinu.netlify.app')
+    
+   }
    
     return ( 
            <SafeAreaView className='flex-1  px-6 bg-black'>
@@ -98,15 +105,15 @@ export default function ProfileScreen(){
             </Text>
           </View>
            </View>
-           <View className='border-y mt-5 justify-between items-center flex-row p-5 rounded-lg border-[#3a3939]'>
+           <Pressable onPress={openBrowser} className='border-y mt-5 justify-between items-center flex-row p-5 rounded-lg border-[#3a3939]'>
                 <Text className='text-white text-[1.4rem]'>Visit the site</Text>
                 <ArrowUpRight size={20} color="#6c6c6c"/>
-           </View>
+           </Pressable>
            
-           <View className='border-b  justify-between items-center flex-row p-5 rounded-lg border-[#3a3939]'>
+           <Pressable onPress={openBrowser} className='border-b  justify-between items-center flex-row p-5 rounded-lg border-[#3a3939]'>
                 <Text className='text-white text-[1.4rem]'>Send feedback</Text>
                  <ArrowUpRight size={20} color="#6c6c6c"/>
-           </View>
+           </Pressable>
 
            <Pressable onPress={handleAlert}  className='border-y  justify-between items-center flex-row p-5 rounded-lg border-[#3a3939]'>
                 <Text className='text-[#FF6B9D] font-bold text-[1.4rem]'>Log out</Text>

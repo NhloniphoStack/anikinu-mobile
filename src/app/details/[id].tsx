@@ -16,6 +16,8 @@ import ToastNotification from "../../../components/toast-notification";
 import { getListItem } from "../../../api/getListItem";
 import ErrorScreen from "../../../components/error";
 import { useQueryClient } from "@tanstack/react-query";
+import * as WebBrowser from 'expo-web-browser';
+
 export default function AnimeDetails(){
     const {id} = useLocalSearchParams<{id: string}>()
     const {data: session, isPending: isSessionPending} = authClient.useSession()
@@ -200,9 +202,17 @@ export default function AnimeDetails(){
             )
     }
    }
+
+
+  async function openBrowser(){
+
+    await WebBrowser.openBrowserAsync('http://anikinu.netlify.app')
+    
+   }
   
     return (
-        <SafeAreaView className="flex-1  bg-black pb-10">
+        <ScrollView showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false} className="bg-black">
+        <SafeAreaView className="flex-1   bg-black pb-10">
          <View>
             <Image className="w-full h-96 rounded-b-[25px]" 
             source={{
@@ -213,19 +223,19 @@ export default function AnimeDetails(){
            
 
             <View className="px-4">
-                <Text className="text-white font-semibold mt-1 font-plus_jakarta text-[2.1rem]">
+                <Text className="text-white font-semibold mt-3 mb-2  text-[2.1rem]">
                    {data?.title_english ?? data?.title_romaji}
                 </Text>
                 <View className="flex-row gap-2 ">
-                    <Text className="text-[#929090]  text-[1.2rem]">
+                    <Text className="text-[#929090]  text-[1.1rem]">
                         {data?.season_year}  ·
                     </Text>
 
-                    <Text className="text-[#929090] text-[1.2rem]">
+                    <Text className="text-[#929090] text-[1.1rem]">
                         {data?.episodes ? `${data?.episodes}  episodes ·` : "none"}
                     </Text>
 
-                    <Text className="text-[#929090] text-[1.2rem]">
+                    <Text className="text-[#929090] text-[1.1rem]">
                         {data?.status}
                     </Text>
                 </View>
@@ -235,7 +245,7 @@ export default function AnimeDetails(){
                 </View>
 
                 <View>
-                    <Text numberOfLines={7} className="text-[#a5a5a5] text-[1.3rem] mt-4">
+                    <Text numberOfLines={5} className="text-[#a5a5a5] mb-4 text-[1.2rem] mt-6">
                         {data?.description}
                     </Text>
                 </View>
@@ -258,7 +268,7 @@ export default function AnimeDetails(){
             
             <View className="w-full items-center mt-2">
 
-                <Pressable className="bg-[#FF6b9d] px-20 w-full max-w-[370px]  py-5 rounded-[20px]">
+                <Pressable onPress={openBrowser} className="bg-[#FF6b9d] px-20 w-full max-w-[370px]  py-5 rounded-[20px]">
                 <Text className="text-center font-semibold"> View on the site</Text>
                 
                </Pressable>
@@ -269,6 +279,7 @@ export default function AnimeDetails(){
          
         
         </SafeAreaView>
+        </ScrollView>
     )
 }
 

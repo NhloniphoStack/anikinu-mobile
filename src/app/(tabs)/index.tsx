@@ -15,6 +15,13 @@ import HomeSections from "../../../components/home-sections";
 import SearchResults from "../../../components/search-results";
 import getAnimeBySearch from "../../../api/getAnimeBySearch";
 import ErrorScreen from "../../../components/error";
+import * as SplashScreen from 'expo-splash-screen';
+
+SplashScreen.setOptions({
+  duration: 1000,
+  fade: true,
+})
+
 export default function Index() {
   
   const genres = ['Action', 'Fantasy', 'Romance','Drama', 'Comedy', 'Mystery']

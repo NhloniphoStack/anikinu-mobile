@@ -25,12 +25,12 @@ export default function MyListCard({anime, size = 150, height = 200}: MyListCard
     }
 
     return (
-         <View >
+         <View className="w-full max-w-[180px] flex-wrap overflow-hidden">
             <Pressable
              onPress={handleRedirect}
             >
               <Image style={{width: size, height: height}}  source={{uri: anime.cover_image}}  className='rounded-[20px]'/>
-              
+              <Text numberOfLines={2} className="text-white flex-wrap font-bold text-[1.1rem]">{anime.title_english ?? anime.title_romaji}</Text>
             </Pressable>
           
         </View>

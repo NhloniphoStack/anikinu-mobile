@@ -11,6 +11,15 @@ import { authClient } from "../../../../lib/auth-client";
 import MyListCard from "../../../../components/mylist-card";
 export default function MyListScreen(){
    const {data: session, isPending} = authClient.useSession()
+   
+
+    const myList = useQuery({
+        queryKey: ['user-anime-list'],
+        queryFn: async() => getUserList(),
+        staleTime: 0,
+         gcTime: 0,
+         refetchOnMount: 'always'
+    })
 
 
 
@@ -44,14 +53,7 @@ export default function MyListScreen(){
         </SafeAreaView>
     )
    }
-    const myList = useQuery({
-        queryKey: ['user-anime-list'],
-        queryFn: async() => getUserList(),
-        staleTime: 0,
-         gcTime: 0,
-         refetchOnMount: 'always'
-    })
-
+   
     
 
      if(myList.isPending){
@@ -64,15 +66,16 @@ export default function MyListScreen(){
     return (
         <SafeAreaView className="flex-1 bg-black px-6 text-white">
            <Text className="text-white text-[2.5rem] mt-6 font-bold">My List</Text>
-           <Text className="text-[#959595]">4 anime</Text>
+           <Text className="text-[#959595]">{myList?.data?.length} anime</Text>
            <View className="mt-4">
 
              <FlatList 
            showsHorizontalScrollIndicator={false}
            showsVerticalScrollIndicator={false}
            numColumns={2}
-           contentContainerStyle={{gap: 15}}
-           columnWrapperStyle={{gap: 15}}
+          
+           contentContainerStyle={{gap: 10}}
+           columnWrapperStyle={{gap: 10}}
            data={myList.data}
            renderItem={({item}) => <MyListCard size={180} anime={item}/>}
            />
