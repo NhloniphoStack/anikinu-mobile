@@ -110,9 +110,6 @@ The backend handles authentication and provides the API endpoints consumed by th
 
 ## Screenshots
 
-### OnBoarding
-
-![Anikinu Onboarding](./screenshots/IMG_2801.png)
 
 ### Home
 
@@ -120,7 +117,7 @@ The backend handles authentication and provides the API endpoints consumed by th
 
 ### Anime Details
 
-![Anime Details](./screenshots/qemu-system-x86_64_6weDQTsoKQ.png)
+![Anime Details](./screenshots/qemu-system-x86_64_4JX7XBT8DG.png)
 
 ## User Profile
 
@@ -128,7 +125,7 @@ The backend handles authentication and provides the API endpoints consumed by th
 
 ## My List
 
-![Anime List](./screenshots/qemu-system-x86_64_JKpjpN8Awt.png)
+![Anime List](./screenshots/qemu-system-x86_64_1eNnjO3FO2.png)
 
 ## Project Status
 
