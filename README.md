@@ -1,4 +1,3 @@
-
 # AniKinu Mobile
 
 AniKinu is an anime discovery and tracking application built with React Native and Expo.
@@ -17,6 +16,7 @@ The mobile application allows users to explore anime, view anime details, and ma
 ## Tech Stack
 
 ### Mobile
+
 - React Native
 - Expo
 - Expo Router
@@ -26,6 +26,7 @@ The mobile application allows users to explore anime, view anime details, and ma
 - Better Auth
 
 ### Backend
+
 - Node.js
 - Express
 - Better Auth
@@ -106,6 +107,28 @@ eas build --platform android --profile production
 The application communicates with the separately deployed AniKinu Mobile API.
 
 The backend handles authentication and provides the API endpoints consumed by the mobile application.
+
+## Screenshots
+
+### OnBoarding
+
+![Anikinu Onboarding](./screenshots/IMG_2801.png)
+
+### Home
+
+![Anikinu Home](./screenshots/IMG_2802.png)
+
+### Anime Details
+
+![Anime Profile](./screenshots/IMG_2803.png)
+
+## User Profile
+
+![Anime Profile](./screenshots/IMG_2804.png)
+
+## My List
+
+![Anime Profile](./screenshots/IMG_2805.png)
 
 ## Project Status
 
